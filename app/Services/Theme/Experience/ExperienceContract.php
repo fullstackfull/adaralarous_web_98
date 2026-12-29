@@ -2,6 +2,7 @@
 
 namespace App\Services\Theme\Experience;
 
+use App\Services\Theme\AuraIdentity;
 use App\Services\Theme\Components\ComponentLibrary;
 
 /**
@@ -61,14 +62,14 @@ final class ExperienceContract
                 'allow_toggle' => self::flag(true),
             ],
             'light' => self::palette([
-                '#053522', '#F7F4EA', '#C9A77E', '#0B2E22', '#F7F4EA', '#FFFDF7', '#ECE8DA', '#0B2E22', '#4D6358', '#DDD7C5', '#D9A3AD', '#1E5B4C', '#8A5200', '#A8283A', '#FFFDF7',
+                '#D40E73', '#FFFFFF', '#F6C667', '#4A0E2C', '#FDF5F8', '#FFFFFF', '#F8E3ED', '#4A0E2C', '#7C4A62', '#EFCFDD', '#F3A6C8', '#2A6B45', '#80500A', '#A83A12', '#FFFFFF',
             ]),
             'dark' => self::palette([
-                '#F7F4EA', '#053522', '#C9A77E', '#0B2E22', '#04231A', '#0A3325', '#114032', '#F7F4EA', '#B9C7BC', '#235141', '#D9A3AD', '#8FD0B4', '#F0C070', '#FFB3BC', '#0B2E22',
+                '#F3A6C8', '#4A0E2C', '#F6C667', '#4A0E2C', '#1F0512', '#330A1F', '#4A0E2C', '#FDF3F8', '#DDB3C6', '#6E2849', '#F07DB2', '#9BD3B0', '#F0BE62', '#FFB59A', '#330A1F',
             ]),
             'typography' => [
-                'family_ar' => self::choice('tajawal', ['tajawal', 'system']),
-                'family_en' => self::choice('montserrat', ['montserrat', 'system']),
+                'family_ar' => self::choice(AuraIdentity::ARABIC_ID, [AuraIdentity::ARABIC_ID, 'system']),
+                'family_en' => self::choice(AuraIdentity::LATIN_ID, [AuraIdentity::LATIN_ID, 'system']),
                 'scale' => self::number(100, 90, 120, '%'),
                 'heading_weight' => self::choice('700', ['500', '700', '800']),
                 'body_weight' => self::choice('400', ['400', '500']),
