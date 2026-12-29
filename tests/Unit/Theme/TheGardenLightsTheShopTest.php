@@ -63,7 +63,7 @@ class TheGardenLightsTheShopTest extends TestCase
     public function test_only_a_colour_nobody_chose_is_the_gardens(): void
     {
         $usual = $this->garden(own: [])->worn();
-        $this->assertSame(['#F8E6F0', '#FFFBFD', '#D40E73'], [$usual['background'], $usual['surface'], $usual['primary']]);
+        $this->assertSame(['#F8E6F0', '#FFFBFD', '#C60C6B'], [$usual['background'], $usual['surface'], $usual['primary']]);
 
         $chosen = $this->garden(own: ['light' => ['background' => '#FFEEDD']])->worn();
         $this->assertSame(['#FFEEDD', '#FFFBFD'], [$chosen['background'], $chosen['surface']]);

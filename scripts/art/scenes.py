@@ -26,9 +26,9 @@ def skincare(w,h,side=1):
     branch(m['leaf'],m['stem'],(x-side*.9,1.4,0),.3,3 if side>0 else 0,8,2.9,.85,4); branch(m['leaf2'],m['stem'],(x+side*.9,1.5,0),.28,0 if side>0 else 3,8,2.7,.75,9)
     petals(m['rose'],7,(x-2.2,x+1.2,-1.4,-.5),2,.02,(.1,.17)); stage(w,h,x,side,'#faebf2')
 def makeup(w,h,side=1):
-    m=M(); x=side*2.5; ground('#efd1db','#e3bbca',x,side,m); berry=mat('be','#9b1851',.35,coat=.4); nude=mat('nu','#d64f75',.38,coat=.4); coral=mat('co','#e8086a',.36,coat=.4)
+    m=M(); x=side*2.5; ground('#efd1db','#e3bbca',x,side,m); berry=mat('be','#9b1751',.35,coat=.4); nude=mat('nu','#cf5677',.38,coat=.4); coral=mat('co','#de296d',.36,coat=.4)
     cyl(1.15,.3,mat('p','#fbe0ed',.6),(x,.4,0),.03); lipstick(m['forest'],m['gold'],berry,(x-side*.55,.1,.302),1.35); lipstick(m['ivory'],m['gold'],nude,(x+side*.05,.35,.302),1.35,.44); lipstick(m['forest'],m['gold'],coral,(x+side*.6,.05,.302),1.35,.3)
-    for k,(c,px,py,r) in enumerate([('#f78ea6',1.55,.1,.5),('#e56f8d',-1.65,-.25,.46)]):
+    for k,(c,px,py,r) in enumerate([('#f58fa6',1.55,.1,.5),('#e0738e',-1.65,-.25,.46)]):
         lathe('cp',rounded(r,.13,.02),m['gold'],(x+side*px,py,0),128); lathe('pw',rounded(r*.88,.03,.01,z=.12),mat('pw%d'%k,c,.85,bump=.15,scale=60),(x+side*px,py,0),128)
         lathe('cl',rounded(r,.1,.02),m['forest'],(0,0,0),128); o=bpy.context.collection.objects[-1]; o.location=(x+side*px,py+r*1.02,.13+r*.96); o.rotation_euler=(1.35,0,0)
         lathe('mi',rounded(r*.86,.01,.004),mat('mir%d'%k,'#ffffff',.02,1),(0,0,0),128); q=bpy.context.collection.objects[-1]; q.location=(x+side*px,py+r*1.02-.012,.13+r*.96); q.rotation_euler=(1.35,0,0)
@@ -99,13 +99,13 @@ def men(w,h,side=1):
     box((2.5,1.4,.22),slate,(x,.35,.11),(0,0,0),.02); pump(black,m['gold'],(x-side*.7,.35,.222),1.15,rot=2.6 if side>0 else .4); tube(m['sage'],black,(x+side*.05,.5,.222),1.1); jar(black,m['gold'],(x+side*.75,.1,.222),.5,.4,.85); perfume(m['glass'],m['green'],black,(x+side*1.75,.25,0),1.05,rot=-.2*side)
     dropper(m['amber'],black,m['amber'],(x-side*1.65,0,0),.95); stage(w,h,x,side,'#d0b0bf',True)
 def brushes(w,h,side=1):
-    m=M(); x=side*2.5; ground('#fbe0ec','#e8c9d2',x,side,m); lathe('cup',[(1e-4,0),(.42,0),(.45,.04),(.48,.95),(.45,.95),(.42,.08),(1e-4,.08)],m['forest'],(x,.3,0),128); hair=mat('hr','#64333d',.8,bump=.9,scale=90); tip=mat('tp','#e27b98',.85,bump=.9,scale=90)
+    m=M(); x=side*2.5; ground('#fbe0ec','#e8c9d2',x,side,m); lathe('cup',[(1e-4,0),(.42,0),(.45,.04),(.48,.95),(.45,.95),(.42,.08),(1e-4,.08)],m['forest'],(x,.3,0),128); hair=mat('hr','#64333d',.8,bump=.9,scale=90); tip=mat('tp','#de7d98',.85,bump=.9,scale=90)
     random.seed(4)
     for i in range(7):
         a=i/7*6.28; lean=.16+.1*(i%3); d=Vector((math.sin(lean)*math.cos(a),math.sin(lean)*math.sin(a)*.6,math.cos(lean))).normalized(); q=d.to_track_quat('Z','Y').to_euler(); L=1.45+.25*(i%3); r=.1+.05*(i%3); base=Vector((x+.12*math.cos(a),.3+.12*math.sin(a),.12))
         for prof,mm in (([(1e-4,0),(.03,0),(.045,L*.6),(.05,L*.8)],m['ivory']),([(.05,L*.8),(r*.75,L),(1e-4,L)],m['gold']),([(r*.72,L-.01),(r*1.15,L+.22),(r*.9,L+.42),(r*.4,L+.52),(1e-4,L+.54)],hair if i%2 else tip)):
             o=lathe('br',prof,mm,base,48); o.rotation_euler=q
-    lathe('cp',rounded(.55,.13,.02),m['gold'],(x+side*1.4,-.05,0),128); lathe('pw',rounded(.48,.03,.01,z=.12),mat('pwx','#f78ea6',.85,bump=.15,scale=60),(x+side*1.4,-.05,0),128); lipstick(m['forest'],m['gold'],mat('be2','#9b1851',.35,coat=.4),(x-side*1.15,.1,0),1.2); lipstick(m['ivory'],m['gold'],mat('nu2','#d64f75',.38,coat=.4),(x-side*1.65,-.2,0),1.05,.3)
+    lathe('cp',rounded(.55,.13,.02),m['gold'],(x+side*1.4,-.05,0),128); lathe('pw',rounded(.48,.03,.01,z=.12),mat('pwx','#f58fa6',.85,bump=.15,scale=60),(x+side*1.4,-.05,0),128); lipstick(m['forest'],m['gold'],mat('be2','#9b1751',.35,coat=.4),(x-side*1.15,.1,0),1.2); lipstick(m['ivory'],m['gold'],mat('nu2','#cf5677',.38,coat=.4),(x-side*1.65,-.2,0),1.05,.3)
     petals(mat('pt','#f3a6c7',.45,sss=.1),10,(x-2.2,x+2,-1.5,-.6),7,.02,(.1,.18)); stage(w,h,x,side,'#fde9ed')
 def glasswall(w,h,side=1):
     """Overlapping panes of glass with light behind them: a ground for words."""

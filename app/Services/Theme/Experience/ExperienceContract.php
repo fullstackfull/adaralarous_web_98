@@ -62,7 +62,7 @@ final class ExperienceContract
                 'allow_toggle' => self::flag(true),
             ],
             'light' => self::palette([
-                '#D40E73', '#FFFFFF', '#F6C667', '#4A0E2C', '#FDF5F8', '#FFFFFF', '#F8E3ED', '#4A0E2C', '#7C4A62', '#EFCFDD', '#F3A6C8', '#2A6B45', '#80500A', '#A83A12', '#FFFFFF',
+                '#C60C6B', '#FFFFFF', '#F6C667', '#4A0E2C', '#FDF5F8', '#FFFFFF', '#F8E3ED', '#4A0E2C', '#7C4A62', '#EFCFDD', '#F3A6C8', '#2A6B45', '#80500A', '#A83A12', '#FFFFFF',
             ]),
             'dark' => self::palette([
                 '#F3A6C8', '#4A0E2C', '#F6C667', '#4A0E2C', '#1F0512', '#330A1F', '#4A0E2C', '#FDF3F8', '#DDB3C6', '#6E2849', '#F07DB2', '#9BD3B0', '#F0BE62', '#FFB59A', '#330A1F',

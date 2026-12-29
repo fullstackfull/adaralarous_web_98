@@ -67,8 +67,8 @@ class WhatAMerchantWritesOnAPageTest extends TestCase
         $this->assertStringContainsString('<figcaption><b>Noura</b><span>Founder</span></figcaption>', $drawn);
         $this->assertStringNotContainsString('--lk-panel', $drawn);
         $this->assertStringNotContainsString('lk-saying__portrait', $drawn);
-        $this->assertStringContainsString('--lk-panel:#D40E73;--lk-ink:#FFFFFF', $this->drawn('quote', ['band_color' => '#D40E73', ...$whole]));
-        $this->assertStringNotContainsString('--lk-panel', $this->drawn('quote', ['band_color' => '#D40E73', 'style' => 'plain', ...$whole]));
+        $this->assertStringContainsString('--lk-panel:#C60C6B;--lk-ink:#FFFFFF', $this->drawn('quote', ['band_color' => '#C60C6B', ...$whole]));
+        $this->assertStringNotContainsString('--lk-panel', $this->drawn('quote', ['band_color' => '#C60C6B', 'style' => 'plain', ...$whole]));
     }
 
     public function test_phrases_a_merchant_wrote_stand_before_what_customers_searched_for_and_carry_no_number(): void

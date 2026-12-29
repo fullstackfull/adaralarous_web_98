@@ -52,7 +52,7 @@ final class ExperiencePresets
                 'hint' => 'sage_and_dusty_rose_with_rounder_shapes',
                 'values' => [
                     'light' => [
-                        'primary' => '#8B3055', 'on_primary' => '#FDF3FA', 'accent' => '#F096BC', 'on_accent' => '#4C0E2C', 'background' => '#FBF5F6', 'surface' => '#FFFDFB',
+                        'primary' => '#8B3055', 'on_primary' => '#FDF3FA', 'accent' => '#EF97BC', 'on_accent' => '#4C0E2C', 'background' => '#FBF5F6', 'surface' => '#FFFDFB',
                         'surface_alt' => '#FBE0EB', 'border' => '#EBD7DC', 'glass_tint' => '#FEEEF4',
                     ],
                     'layout' => ['container_width' => 1240, 'grid_gap' => 24, 'columns_mobile' => 2, 'image_ratio' => 'portrait'],

@@ -4,7 +4,7 @@ from mathutils import Vector
 def rgb(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
     return tuple((x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)+(1,)
-FOREST,IVORY,CHAMPAGNE,SAGE,ROSE='#571134','#FCF5FA','#D5A547','#E2C8DA','#F096BC'
+FOREST,IVORY,CHAMPAGNE,SAGE,ROSE='#571134','#FCF5FA','#D5A547','#E2C8DA','#EF97BC'
 def reset(w,h,samples=96):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=samples

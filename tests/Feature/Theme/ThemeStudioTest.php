@@ -309,7 +309,7 @@ class ThemeStudioTest extends TestCase
         $shape = static fn (array $tokens): array => array_map(static fn (array $group): array => array_map(get_debug_type(...), collect($group)->sortKeys()->all()), $tokens);
         $before = array_intersect_key(app(ThemeManager::class)->defaultSettings(), ['colors' => true, 'typography' => true, 'layout' => true]);
         $this->assertSame($shape($before), $shape(array_intersect_key($signature, $before)));
-        $this->assertSame('#D40E73', strtoupper($signature['colors']['primary']));
+        $this->assertSame('#C60C6B', strtoupper($signature['colors']['primary']));
         $this->assertSame('elegant', $signature['experience']['motion']['level']);
         $this->assertArrayNotHasKey('columns_desktop', $signature['experience']['layout']);
     }
