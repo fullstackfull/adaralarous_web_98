@@ -12,7 +12,7 @@
 | panel.
 */
 
-$country = strtoupper(trim((string) env('STORE_HOME_COUNTRY', 'SY')));
+$country = strtoupper(trim((string) env('STORE_HOME_COUNTRY', 'KW')));
 
 /*
 | What is true of a country and does not depend on the shop. The dialling code and the length of a number are the country's own; `pattern` says which numbers are
