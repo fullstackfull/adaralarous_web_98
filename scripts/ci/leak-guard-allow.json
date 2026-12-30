@@ -27,7 +27,25 @@
         {
             "rule": "saudi-mobile-number",
             "path": "docs/gcc/ARABIC_TEXT_FOR_REVIEW.md",
+            "line": 28734,
+            "reason": "The example number a text shows to somebody who left out the country code, quoted in the list of Arabic texts as it stood in the commit that brought it. It was made up, and is nobody's."
+        },
+        {
+            "rule": "saudi-mobile-number",
+            "path": "docs/gcc/ARABIC_TEXT_FOR_REVIEW.md",
             "line": 30022,
+            "reason": "The example number a text shows to somebody who left out the country code, quoted in the list of Arabic texts as it stood in the commit that brought it. It was made up, and is nobody's."
+        },
+        {
+            "rule": "saudi-mobile-number",
+            "path": "docs/gcc/ARABIC_TEXT_FOR_REVIEW.md",
+            "line": 30022,
+            "reason": "The example number a text shows to somebody who left out the country code, quoted in the list of Arabic texts as it stood in the commit that brought it. It was made up, and is nobody's."
+        },
+        {
+            "rule": "saudi-mobile-number",
+            "path": "docs/gcc/ARABIC_TEXT_FOR_REVIEW.md",
+            "line": 31559,
             "reason": "The example number a text shows to somebody who left out the country code, quoted in the list of Arabic texts as it stood in the commit that brought it. It was made up, and is nobody's."
         },
         {
