@@ -19274,7 +19274,7 @@ return [
 	'Your_Order_Has_been_placed_successfully,_and_your_account_has_been_created_using_your_information' => 'تم استلام طلبك بنجاح، وأُنشئ حسابك بالبيانات التي أدخلتها.',
 	'aura_signature_glass' => 'دار العروس سيغنتشر غلاس',
 	'aura_pure_ivory' => 'دار العروس الصفاء',
-	'aura_forest' => 'دار العروس المساء',
+	'aura_forest' => 'دار العروس في المساء',
 	'aura_soft_beauty' => 'دار العروس النعومة',
 	'aura_celebration' => 'دار العروس الاحتفال',
 	'aura_classic' => 'دار العروس الكلاسيكي',
@@ -30679,7 +30679,7 @@ return [
 	'customer_group_deleted' => 'حُذفت المجموعة',
 	'member_removed' => 'أُزيل العضو',
 	'price_removed' => 'أُزيل السعر',
-	'sign_in_for_staff_is_coming_soon' => 'تسجيل دخول الطاقم قريباً',
+	'sign_in_for_staff_is_coming_soon' => 'تسجيل دخول الطاقم قريبًا',
 	'شهادة_TLS_—_لا_يجري_قياسه' => 'شهادة TLS — لا يجري قياسه',
 	'Vendor_details' => 'Vendor details',
 	'The_code_has_already_been_taken.' => 'The code has already been taken.',
@@ -30853,4 +30853,5 @@ return [
 	'digital_payment_lets_customers_pay_online_by_card_by_wallet_or_through_their_bank_when_they_place_the_order' => 'يتيح الدفع الإلكتروني للعملاء الدفع عبر الإنترنت بالبطاقة أو بالمحفظة أو عن طريق البنك عند تأكيد الطلب.',
 	'trendyol_storefront_TR' => 'تركيا',
 	'this_item_cannot_be_returned_here_so_ask_the_shop' => 'لا يمكن طلب إرجاع هذا المنتج من هنا، فتواصل مع المتجر',
+	'this_order_has_not_been_paid_so_there_is_nothing_to_refund' => 'لم يُدفع ثمن هذا الطلب بعد، فلا يوجد مبلغ لاسترداده',
 ];
