@@ -1,0 +1,250 @@
+// The colours, measures and movement of the two panels. The palette is AURA's; every name says what a colour is for, so light and dark differ here and nowhere else.
+@import "../aura/identity";
+@each $weight in 400, 500, 700, 800 {
+  @font-face { font-family: $arabic; font-style: normal; font-weight: $weight; font-display: swap; size-adjust: $arabic-size; ascent-override: $arabic-ascent; descent-override: $arabic-descent; line-gap-override: $arabic-gap; src: url("../../aura/fonts/#{$arabic-file}-arabic-#{$weight}-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC; }
+}
+@font-face { font-family: $latin; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../../aura/fonts/#{$latin-file}-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+// Day and night are one garden. By day the page lies in mist and one pane keeps the night; by night the figures are the light. A pane of the class `k-night` wears the night on a light page too.
+@mixin day {
+  color-scheme: light;
+  --p-canvas: #f7e7ef;
+  --p-ground: linear-gradient(172deg, #fcf3f9, #f7e5ee 46%, #f7d8e9);
+  --p-field-a: rgb(249 227 176 / .9);
+  --p-field-b: rgb(237 183 211 / .72);
+  --p-surface: #fffbfd;
+  --p-surface-2: #fdf4f7;
+  --p-surface-3: #f7e3ef;
+  --p-pane: linear-gradient(180deg, rgb(255 255 255 / .94), rgb(254 242 247 / .82) 60%, rgb(254 242 248 / .78));
+  --p-pane-over: #fefdfe;
+  --p-lit: #ffffff;
+  --p-field: #ffffff;
+  --p-pane-shadow: var(--p-shadow-x, 0) 30px 40px -32px rgb(112 28 70 / .4), 0 1px 1px rgb(112 28 70 / .05);
+  --p-edge-lamp: #fff;
+  --p-edge-top: rgb(255 255 255 / .95);
+  --p-edge-low: rgb(112 28 70 / .1);
+  --p-pane-lamp: rgb(239 232 227 / .5);
+  --p-flash: rgb(244 198 105 / .36);
+  --p-line: rgb(87 18 52 / .11);
+  --p-line-strong: rgb(87 18 52 / .22);
+  --p-fill: rgb(87 18 52 / .055);
+  --p-fill-2: rgb(87 18 52 / .1);
+  --p-well: #fef3f9;
+  --p-well-2: #f9e7f0;
+  --p-shelf: #ad7a8e;
+  --p-text: #4a0d2b;
+  --p-text-2: #673348;
+  --p-muted: #79475b;
+  --p-primary: #c60c6b;
+  --p-primary-rgb: 87, 17, 52;
+  --p-primary-hover: #8f1c57;
+  --p-on-primary: #fcf5fa;
+  --p-link: #a02261;
+  --p-tint: #fae1ed;
+  --p-accent: #d5a547;
+  --p-accent-text: #694b0c;
+  --p-accent-soft: #f7e3eb;
+  --p-sage: #e2c8da;
+  --p-rose: #ef9d7f;
+  --p-ok: #26623f;
+  --p-ok-soft: #d1efdb;
+  --p-warn: #744608;
+  --p-warn-soft: #faeacb;
+  --p-warn-mark: color-mix(in srgb, var(--p-warn) 70%, var(--p-surface));
+  --p-bad: #8b2d0e;
+  --p-bad-soft: #fce5dc;
+  --p-info: #28566d;
+  --p-info-soft: #dbe8ec;
+  --p-sand: #9f751f;
+  --p-sand-hi: #856219;
+  --p-sand-lo: #e8b653;
+  --p-sand-text: var(--p-accent-text);
+  --p-before: #a38544;
+  --p-em: #c32d77;
+  --p-em-hi: #95205a;
+  --p-em-lo: #f4b3d1;
+  --p-em-text: var(--p-em-hi);
+  --p-fall: #b3421d;
+  --p-fall-lo: #cd7257;
+  --p-shade: #a7778c;
+  --p-shade-lo: #d6bac8;
+  --p-quiet-1: #ae7a8f;
+  --p-quiet-2: #cc9cb1;
+  --p-quiet-3: #dcbece;
+  --p-lamp: linear-gradient(150deg, #b52570, #8f1d55 48%, #571134);
+  --p-lamp-flat: #8f1c56;
+  --p-lamp-ink: #fcf5fa;
+  --p-lamp-ink-2: #f9d9e9;
+  --p-lamp-fill: rgb(252 245 250 / .13);
+  --p-lamp-glow: 0 0 0 1px rgb(255 255 255 / .16) inset, var(--p-shadow-x, 0) 28px 40px -20px rgb(87 17 52 / .5);
+  --p-lamp-button: #f8ce7e;
+  --p-lamp-button-ink: #4a0d2b;
+  --p-heat-0: rgb(87 18 52 / .05);
+  --p-heat-1: #f7d8e8;
+  --p-heat-2: #ecb4d0;
+  --p-heat-3: #e775a9;
+  --p-heat-4: #c4347c;
+  --p-heat-5: #7a1649;
+  --p-photo: 1;
+  --p-veil: rgb(52 9 30 / .84);
+  --p-hatch: rgb(255 255 255 / .62);
+  --p-liquid-1: #da3f8a;
+  --p-liquid-2: #c32d77;
+  --p-liquid-3: #7f1d4c;
+  --p-focus: #c32d77;
+  --p-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23673348' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --p-glass: rgb(255 255 255 / .7);
+  --p-glass-solid: #fef2f7;
+  --p-glass-edge: rgb(255 255 255 / .9);
+  --p-lift: 0 1px 1px rgb(112 28 70 / .05), 0 26px 38px -32px rgb(112 28 70 / .4);
+  --p-float: 0 0 0 1px rgb(87 18 52 / .06), 0 26px 56px -22px rgb(81 20 49 / .42);
+  --p-chart-1: #d63384;
+  --p-chart-2: #c28027;
+  --p-chart-3: #457fb6;
+  --p-chart-4: #cd5130;
+  --p-chart-5: #8c52aa;
+  --p-chart-6: #408c5d;
+}
+
+@mixin sand-lamp {
+  --p-lamp: linear-gradient(150deg, #efe9e5, #f0c061 46%, #d5a547);
+  --p-lamp-flat: #ebbb5d;
+  --p-lamp-ink: #490d2b;
+  --p-lamp-ink-2: #522844;
+  --p-lamp-fill: rgb(73 13 43 / .1);
+  --p-lamp-glow: 0 0 0 1px rgb(247 240 235 / .45) inset, 0 16px 54px -16px rgb(235 187 93 / .42);
+  --p-lamp-button: #490d2b;
+  --p-lamp-button-ink: #f0e9e5;
+}
+
+@mixin night {
+  color-scheme: dark;
+  --p-canvas: #1f0411;
+  --p-ground: linear-gradient(180deg, #2b081a, #1e0513 46%, #2f0b1c);
+  --p-field-a: rgb(235 187 93 / .14);
+  --p-field-b: rgb(223 79 147 / .22);
+  --p-surface: #4a0e2b;
+  --p-surface-2: #4c192f;
+  --p-surface-3: #60213d;
+  --p-pane: linear-gradient(180deg, rgb(144 29 87 / .36), rgb(77 23 46 / .46) 44%, rgb(58 15 36 / .56));
+  --p-pane-over: #4b0f2b;
+  --p-lit: #5c1d39;
+  --p-notice-ground: #531b34;
+  --p-field: #4a0d2e;
+  --p-pane-shadow: 0 30px 44px -34px rgb(0 0 0 / .85);
+  --p-edge-lamp: rgb(241 233 228 / .66);
+  --p-edge-top: rgb(249 217 232 / .17);
+  --p-edge-low: rgb(249 217 232 / .05);
+  --p-pane-lamp: rgb(248 206 126 / .1);
+  --p-flash: rgb(240 233 229 / .17);
+  --p-line: rgb(240 207 223 / .12);
+  --p-line-strong: rgb(240 207 223 / .24);
+  --p-fill: rgb(248 217 232 / .07);
+  --p-fill-2: rgb(248 217 232 / .14);
+  --p-well: rgb(248 217 232 / .08);
+  --p-well-2: rgb(248 217 232 / .13);
+  --p-shelf: #b37991;
+  --p-text: #fcf5fa;
+  --p-text-2: #e5cfdb;
+  --p-muted: #cba3b7;
+  --p-primary: #ebbb5d;
+  --p-primary-rgb: 235, 187, 93;
+  --p-primary-hover: #f9d794;
+  --p-on-primary: #490d2b;
+  --p-link: #f8ce7e;
+  --p-tint: #6b2544;
+  --p-accent: #d5a547;
+  --p-accent-text: #f8ce7e;
+  --p-accent-soft: #582f47;
+  --p-ok: #6edc9e;
+  --p-ok-soft: #1e412c;
+  --p-warn: #f2cf93;
+  --p-warn-soft: #542b46;
+  --p-warn-mark: var(--p-warn);
+  --p-bad: #f6b097;
+  --p-bad-soft: #561b09;
+  --p-info: #9ccfe4;
+  --p-info-soft: #133c48;
+  --p-sand: #ebbb5d;
+  --p-sand-hi: #f0e9e5;
+  --p-sand-lo: #9c7c3d;
+  --p-sand-text: var(--p-sand);
+  --p-before: #99814f;
+  --p-em: #fc8ec4;
+  --p-em-hi: #f8dae8;
+  --p-em-lo: #a52966;
+  --p-em-text: var(--p-em);
+  --p-fall: #fc9874;
+  --p-fall-lo: #ae634a;
+  --p-shade: #ac6884;
+  --p-shade-lo: #693249;
+  --p-quiet-1: #c089a0;
+  --p-quiet-2: #a7627e;
+  --p-quiet-3: #834762;
+  @include sand-lamp;
+  --p-heat-0: rgb(248 217 232 / .055);
+  --p-heat-1: #6a1e42;
+  --p-heat-2: #9a2861;
+  --p-heat-3: #dc4b8d;
+  --p-heat-4: #fd9dcd;
+  --p-heat-5: #fee2ec;
+  --p-photo: .86;
+  --p-veil: rgb(31 4 18 / .92);
+  --p-hatch: rgb(73 13 43 / .52);
+  --p-liquid-1: #fee2ec;
+  --p-liquid-2: #fc8ec4;
+  --p-liquid-3: #8e1e55;
+  --p-focus: #f0e9e5;
+  --p-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23e5cfdb' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --p-glass: rgb(75 14 46 / .72);
+  --p-glass-solid: #4b0f2b;
+  --p-glass-edge: rgb(254 226 238 / .14);
+  --p-lift: 0 26px 38px -32px rgb(0 0 0 / .85);
+  --p-float: 0 0 0 1px rgb(254 226 238 / .1), 0 28px 60px -22px rgb(0 0 0 / .8);
+  --p-chart-1: #d961a1;
+  --p-chart-2: #d08c28;
+  --p-chart-3: #599dd9;
+  --p-chart-4: #e75f42;
+  --p-chart-5: #9a76d6;
+  --p-chart-6: #48a37f;
+}
+
+:root {
+  @include day;
+
+  --p-forest: #571134;
+  --p-forest-2: #711945;
+  --p-forest-line: rgb(252 245 250 / .12);
+  --p-forest-text: #fcf5fa;
+  --p-forest-muted: #ddc6d3;
+  --p-blur: 20px;
+
+  // A stage of a page, a pane, a photograph, a field; whatever is pressed is round.
+  --p-r-stage: 28px;
+  --p-r-lg: 24px;
+  --p-r: 20px;
+  --p-r-sm: 12px;
+  --p-r-xs: 8px;
+  --p-gap: 12px;
+  --p-touch: 40px;
+  --p-ring: 0 0 0 3px color-mix(in srgb, var(--p-focus) 34%, transparent);
+
+  // Light comes quickly and goes slowly; what travels is pulled by a tight spring.
+  --p-fast: 160ms;
+  --p-base: 280ms;
+  --p-slow: 420ms;
+  --p-stagger: 22ms;
+  --p-ease: cubic-bezier(.22, 1, .36, 1);
+  --p-spring: linear(0, .012, .05 4%, .19 9%, .44 16%, .66 23%, .82 30%, .93 38%, .99 47%, 1.012 56%, 1.01 68%, 1.002 84%, 1);
+
+  --p-font-en: "#{$latin}", sans-serif;
+  --p-font: "#{$latin}", "#{$arabic}", system-ui, sans-serif;
+}
+
+[dir="rtl"] { --p-font: "#{$arabic}", "#{$latin}", system-ui, sans-serif; }
+
+:root[data-k-theme="dark"], .k-night { @include night; }
+:root[data-k-theme="dark"] { --p-forest: #3a0d21; --p-forest-2: #511730; }
+
+@supports not (backdrop-filter: blur(1px)) { :root, .k-night { --p-glass: var(--p-glass-solid); } }
+@media (prefers-reduced-transparency: reduce) { :root, .k-night { --p-glass: var(--p-glass-solid); } }
